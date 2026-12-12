@@ -1,0 +1,30 @@
+# CI of the teams repository: every pull request may add or edit only preferences/<author>.yaml, and every file of
+# preferences/ must be valid. The job id `preferences` is the required check of the branch protection.
+name: preferences
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  preferences:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml==6.0.4
+      - name: Pull request rules (one file, your own) and every preferences file
+        if: github.event_name == 'pull_request'
+        env:   # passed through env, never pasted into the script (no injection from a PR title or login)
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python tools/check_preferences.py --author "$AUTHOR" --base "$BASE" --head "$HEAD"
+      - name: Every preferences file (main)
+        if: github.event_name != 'pull_request'
+        run: python tools/check_preferences.py

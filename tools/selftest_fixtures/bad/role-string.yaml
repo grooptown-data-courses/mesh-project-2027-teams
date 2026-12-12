@@ -1,0 +1,4 @@
+# expect: role_wish must be a list
+# file: ada-l.yaml
+github: ada-l
+role_wish: domain

@@ -1,0 +1,4 @@
+# expect: lists a track twice
+# file: ada-l.yaml
+github: ada-l
+role_wish: [domain, domain]

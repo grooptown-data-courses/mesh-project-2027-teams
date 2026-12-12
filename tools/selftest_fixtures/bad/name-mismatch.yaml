@@ -1,0 +1,4 @@
+# expect: name it preferences/ada-l.yaml
+# file: grace-h.yaml
+github: ada-l
+role_wish: [domain]

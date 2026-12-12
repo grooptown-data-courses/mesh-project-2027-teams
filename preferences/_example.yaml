@@ -1,0 +1,9 @@
+# Example: copy this file to preferences/<your-github-login>.yaml and fill it in.
+# Public repository: no e-mail, no surname, no phone number. Only `github` and `role_wish` are required.
+github: ada-l                                 # your GitHub login = the file name
+first_name: Ada                               # optional, first name only
+partner_wish: grace-h                         # optional: GitHub login of the partner you want (mutual wishes are kept)
+role_wish: [platform, domain, governance]     # required: 1 to 3 tracks, most wanted first
+domain_idea: access to GP surgeries per district, from the national health open data   # optional, 200 characters max
+availability_note: very available from 22/01 to 05/02   # optional; important for the platform track
+comment: happy to work with anyone            # optional, 300 characters max

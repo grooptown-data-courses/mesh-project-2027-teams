@@ -1,0 +1,5 @@
+# expect: first_name = your first name only
+# file: ada-l.yaml
+github: ada-l
+first_name: Ada King Lovelace
+role_wish: [domain]

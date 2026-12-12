@@ -1,0 +1,3 @@
+# expect: github must be your GitHub login
+# file: ada-l.yaml
+role_wish: [domain]

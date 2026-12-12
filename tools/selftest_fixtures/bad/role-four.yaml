@@ -1,0 +1,4 @@
+# expect: role_wish must list 1 to 3 tracks
+# file: ada-l.yaml
+github: ada-l
+role_wish: [domain, platform, governance, domain]

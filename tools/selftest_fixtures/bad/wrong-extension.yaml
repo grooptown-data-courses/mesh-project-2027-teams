@@ -1,0 +1,4 @@
+# expect: only <github-login>.yaml files
+# file: ada-l.yml
+github: ada-l
+role_wish: [domain]

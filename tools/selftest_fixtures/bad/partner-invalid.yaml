@@ -1,0 +1,5 @@
+# expect: partner_wish must be the GitHub login
+# file: ada-l.yaml
+github: ada-l
+partner_wish: Grace Hopper
+role_wish: [domain]

@@ -1,0 +1,5 @@
+# expect: partner_wish cannot be yourself
+# file: ada-l.yaml
+github: ada-l
+partner_wish: Ada-L
+role_wish: [domain]

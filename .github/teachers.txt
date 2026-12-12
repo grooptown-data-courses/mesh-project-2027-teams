@@ -1,0 +1,2 @@
+# Teacher logins: their pull requests skip the "own file only" rule (tools/check_preferences.py).
+tdebroc

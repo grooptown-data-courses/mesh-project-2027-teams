@@ -1,0 +1,5 @@
+# expect: looks like an e-mail address
+# file: ada-l.yaml
+github: ada-l
+role_wish: [domain]
+comment: write to ada.lovelace@example.org

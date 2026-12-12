@@ -1,0 +1,4 @@
+# expect: role_wish ['data'] unknown
+# file: ada-l.yaml
+github: ada-l
+role_wish: [data, domain]

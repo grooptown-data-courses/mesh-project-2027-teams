@@ -1,0 +1,5 @@
+# expect: unknown field 'last_name'
+# file: ada-l.yaml
+github: ada-l
+last_name: Lovelace
+role_wish: [domain]

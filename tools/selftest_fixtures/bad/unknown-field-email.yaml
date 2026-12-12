@@ -1,0 +1,5 @@
+# expect: unknown field 'email'
+# file: ada-l.yaml
+github: ada-l
+email: someone
+role_wish: [domain]
