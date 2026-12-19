@@ -1,0 +1,6 @@
+# expect: domain_idea looks like an e-mail address
+github: ada-l
+role_wish: [platform, domain]
+domain_idea:
+  - energy
+  - health, write to ada@example.org

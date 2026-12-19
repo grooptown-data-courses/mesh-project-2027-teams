@@ -10,7 +10,7 @@ Pull-request rules: the PR touches only preferences/<author>.yaml (author = gith
 one file per PR. Logins listed in .github/teachers.txt (one per line) skip the pull-request rules (teacher PRs).
 File rules: YAML mapping with only the known fields; `github` = file name = a GitHub login; `role_wish` = 1 to 3 of
 platform | governance | domain, no repeat; optional `first_name` (first name only), `partner_wish` (another login),
-`domain_idea` (<= 200 chars), `availability_note` (<= 200), `comment` (<= 300); no e-mail address or phone number
+`domain_idea` (one text or a list of 1 to 2 texts, <= 200 chars each), `availability_note` (<= 200), `comment` (<= 300); no e-mail address or phone number
 anywhere (public repository). Needs PyYAML only. Exit 0 = OK, 1 = errors (one line each), 2 = bad usage.
 """
 import argparse, re, subprocess, sys, tempfile
@@ -26,7 +26,8 @@ FIRST = re.compile(r"^[^\W\d_][^\W\d_'’ -]*(?:['’ -][^\W\d_]+)?$")          
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 PHONE = re.compile(r"(?:\+?\d[\s.-]?){9,}")
 TRACKS = ("platform", "governance", "domain")
-MAXLEN = {"domain_idea": 200, "availability_note": 200, "comment": 300}
+MAXLEN = {"availability_note": 200, "comment": 300}
+MAX_IDEAS, IDEA_LEN = 2, 200
 FIELDS = ("github", "first_name", "partner_wish", "role_wish", "domain_idea", "availability_note", "comment")
 
 
@@ -85,8 +86,15 @@ def check_file(path, root):
         v = doc.get(k)
         if v is not None and (not isinstance(v, str) or len(v) > n):
             errs.append(f"{rel}: {k} must be one text of {n} characters max")
+    di = doc.get("domain_idea")
+    if di is not None:
+        ideas = di if isinstance(di, list) else [di]
+        if not 1 <= len(ideas) <= MAX_IDEAS or not all(isinstance(i, str) and i.strip() and len(i) <= IDEA_LEN for i in ideas):
+            errs.append(f"{rel}: domain_idea must be one or two ideas, each one text of {IDEA_LEN} characters max "
+                        "(write each idea on its own '- ' line, without ': ' inside)")
     for k, v in doc.items():
-        if isinstance(v, str) and (EMAIL.search(v) or PHONE.search(v)):
+        text = " | ".join(map(str, v)) if isinstance(v, list) else v
+        if isinstance(text, str) and (EMAIL.search(text) or PHONE.search(text)):
             errs.append(f"{rel}: {k} looks like an e-mail address or a phone number: remove it (public repository)")
     return errs
 
