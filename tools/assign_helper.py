@@ -77,6 +77,12 @@ def score(prefs, pair, track):
     return sum(rank(prefs[s], track) for s in pair)
 
 
+def ideas_of(pref):
+    """domain_idea = one text or a list of one or two texts (check_preferences.py)."""
+    v = pref.get("domain_idea")
+    return " / ".join(map(str, v)) if isinstance(v, list) else str(v or "–")
+
+
 def seats(prefs, pairs, meshes):
     free = [p for p in pairs]
     plan = {}
@@ -113,7 +119,7 @@ def draft(prefs, skipped, roster, meshes):
             for p, t in plan.items():
                 if t == track and mesh_of[p] == m:
                     ranks = " / ".join(str(rank(prefs[s], track)) for s in p)
-                    ideas = " · ".join(str(prefs[s].get("domain_idea") or "–") for s in p)
+                    ideas = " · ".join(ideas_of(prefs[s]) for s in p)
                     out.append(f"| {track} | {' + '.join(prefs[s]['github'] for s in p)} | {ranks} | {ideas} |")
         out.append("")
     unhappy = [f"{prefs[s]['github']} ({t}, not in their wishes)" for p, t in plan.items() for s in p
@@ -149,6 +155,8 @@ def demo(n=30):
         if rw[0] == "platform" and i % 2:
             d["availability_note"] = "very available from 22/01 to 05/02"
         d["domain_idea"] = rng.choice(["health access", "energy", "air quality", "school meals", "", "flood risk"]) or None
+        if d["domain_idea"] and i % 3 == 0:
+            d["domain_idea"] = [d["domain_idea"], "mobility"]        # two ideas
         (t / f"{lg}.yaml").write_text(yaml.safe_dump({k: v for k, v in d.items() if v}), encoding="utf-8")
     return t.parent, logins
 

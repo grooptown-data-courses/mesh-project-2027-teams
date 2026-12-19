@@ -1,0 +1,7 @@
+# expect: domain_idea must be one or two ideas
+github: ada-l
+role_wish: [platform, domain]
+domain_idea:
+  - energy
+  - health
+  - mobility
