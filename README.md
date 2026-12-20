@@ -42,9 +42,9 @@ per `- ` line; a single line of text (`domain_idea: …`) is accepted too.
 
 **Platform track and the mesh VM:** Telecom Paris lends one Linux virtual machine per mesh, and the platform pair runs
 it (project brief §4.5). It is reachable only from the school network or through the **Telecom Paris VPN**, its web
-pages use a self-signed certificate, and you log in by SSH with a key that Thibaut adds. If you get the platform track,
-you make a key with `ssh-keygen -t ed25519` and e-mail the **public** line (`~/.ssh/id_ed25519.pub`) to Thibaut before
-Sun 24/01, 23:59: never in this repository. The VM is optional for the other tracks, and no milestone needs it.
+pages use a self-signed certificate, and you log in by SSH with a key. If you get the platform
+track and your mesh wants its VM, your pair sends its two **public** keys in one e-mail (brief §4.5), never in this
+repository. The VM is optional, and no milestone needs it.
 
 ### With the GitHub website (no git needed)
 In this repository: **Add file → Create new file**, type `preferences/<your-login>.yaml`, paste and fill the example,
@@ -74,15 +74,15 @@ your own file.
 This repository is **public**: anyone can read your file. Write your GitHub login and, if you like, your first name;
 **never your e-mail, surname, phone or student number.** The Google account you will use for BigQuery is collected
 **privately, by e-mail, never here**: by the same deadline, **Sun 17/01, 23:59**, each student sends it to Thibaut (his
-address is in the project brief), subject `[Mesh project] Google account`, with the address of the Google account you
-will log in with. Never put it in your preferences file, a commit, an issue or a pull request.
+address is in the project brief), subject `[Mesh project] Google account`, with one line:
+`<github-login>, <the Google account you will log in with>`. Never put it in your preferences file, a commit, an issue or a pull request.
 **No Gmail?** Use your school address as a Google account: on https://accounts.google.com/signup choose *Create account → For my personal use*, then **Use your existing email or phone number** (not a new Gmail address), type your `@telecom-paris.fr` address and enter the code Google e-mails to it ([Google help](https://support.google.com/accounts/answer/27441)); a personal Gmail works too.
 
 ## After the deadline
 - **No pull request by Sun 17/01, 23:59?** Thibaut still places you, where a seat is left.
 - **Before Fri 22/01:** `TEAMS.md` lists the pairs (two GitHub logins), their track and their mesh. Your pair chooses
   its pair id (`a_<slug>`, `b_<slug>` or `c_<slug>`) on 22/01, in its charter pull request in the mesh registry.
-- A question? Ask it by e-mail to Thibaut, not in an issue here.
+- A question? First the project brief and the FAQ; a private matter: by e-mail to Thibaut, not in an issue here.
 
 ## Teacher files (not for students)
 `tools/check_preferences.py` (the CI check, `--selftest`), `tools/assign_helper.py` (draft of the teams for the teacher,
