@@ -9,7 +9,8 @@
 Pull-request rules: the PR touches only preferences/<author>.yaml (author = github.event.pull_request.user.login),
 one file per PR. Logins listed in .github/teachers.txt (one per line) skip the pull-request rules (teacher PRs).
 File rules: YAML mapping with only the known fields; `github` = file name = a GitHub login; `role_wish` = 1 to 3 of
-platform | governance | domain, no repeat; optional `first_name` (first name only), `partner_wish` (another login),
+platform | governance | domain, no repeat; optional `first_name` (first name only), `partner_wish` (another login, or a list of the 2 other
+logins of a wished trio),
 `domain_idea` (one text or a list of 1 to 2 texts, <= 200 chars each), `availability_note` (<= 200), `comment` (<= 300); no e-mail address or phone number
 anywhere (public repository). Needs PyYAML only. Exit 0 = OK, 1 = errors (one line each), 2 = bad usage.
 """
@@ -28,6 +29,7 @@ PHONE = re.compile(r"(?:\+?\d[\s.-]?){9,}")
 TRACKS = ("platform", "governance", "domain")
 MAXLEN = {"availability_note": 200, "comment": 300}
 MAX_IDEAS, IDEA_LEN = 2, 200
+MAX_PARTNERS = 2                     # 1 login = a pair; 2 logins = a trio (only when the class is odd)
 FIELDS = ("github", "first_name", "partner_wish", "role_wish", "domain_idea", "availability_note", "comment")
 
 
@@ -66,10 +68,14 @@ def check_file(path, root):
         errs.append(f"{rel}: first_name = your first name only (letters, 30 chars max), or leave the line out")
     pw = doc.get("partner_wish")
     if pw is not None:
-        if not isinstance(pw, str) or not LOGIN.match(pw.lstrip("@")):
-            errs.append(f"{rel}: partner_wish must be the GitHub login of your partner, or leave the line out")
-        elif isinstance(gh, str) and pw.lstrip("@").casefold() == gh.casefold():
+        wishes = pw if isinstance(pw, list) else [pw]
+        if not 1 <= len(wishes) <= MAX_PARTNERS or not all(isinstance(w, str) and LOGIN.match(w.lstrip("@")) for w in wishes):
+            errs.append(f"{rel}: partner_wish must be the GitHub login of your partner (or a list of the two logins of "
+                        "a trio you want to form), or leave the line out")
+        elif isinstance(gh, str) and any(w.lstrip("@").casefold() == gh.casefold() for w in wishes):
             errs.append(f"{rel}: partner_wish cannot be yourself")
+        elif len({w.lstrip("@").casefold() for w in wishes}) != len(wishes):
+            errs.append(f"{rel}: partner_wish lists the same login twice")
     rw = doc.get("role_wish")
     if isinstance(rw, str):
         rw = [rw]

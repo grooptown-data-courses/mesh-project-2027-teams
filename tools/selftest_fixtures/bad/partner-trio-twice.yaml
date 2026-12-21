@@ -1,0 +1,4 @@
+# expect: partner_wish lists the same login twice
+github: ada-l
+partner_wish: [grace-h, Grace-H]
+role_wish: [domain]
