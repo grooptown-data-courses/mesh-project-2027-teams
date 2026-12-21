@@ -3,6 +3,7 @@
 github: ada-l                                 # your GitHub login = the file name
 first_name: Ada                               # optional, first name only
 partner_wish: grace-h                         # optional: GitHub login of the partner you want (mutual wishes are kept)
+# a trio wished together (odd class only): each of the three writes the two others, e.g. partner_wish: [grace-h, alan-t]
 role_wish: [platform, domain, governance]     # required: 1 to 3 of platform | governance | domain, each once, most wanted first
 # Everybody, whatever your tracks: one or two domain ideas, each with one open source and its licence. Not graded.
 domain_idea:                                  # one idea per '- ' line, 200 characters max each, no ': ' inside

@@ -36,7 +36,10 @@ comment: happy to work with anyone                       # optional, 300 charact
 ```
 
 **Partner:** you get the partner you want when you **both** name each other in `partner_wish`. Otherwise Thibaut forms
-the pair. **Tracks:** each mesh has 1 platform pair, 1 governance pair and 3 domain pairs; the platform pair must deliver
+the pair. **Trio:** with an odd number of students, one domain group is a trio (same scope as a pair, project brief
+§3). To ask to be that trio together, each of the three writes the two other logins as a list,
+`partner_wish: [grace-h, alan-t]`; it is kept only if the class is odd, all three name the two others, and no other
+trio was formed first; otherwise you are paired. **Tracks:** each mesh has 1 platform pair, 1 governance pair and 3 domain pairs; the platform pair must deliver
 first, so ask for it only if you are both very available from 22/01 to 05/02. **Domain ideas:** one or two, one
 per `- ` line; a single line of text (`domain_idea: …`) is accepted too.
 
@@ -65,7 +68,8 @@ your own file.
 
 ## The rules the check applies
 - the pull request touches **only** `preferences/<your-login>.yaml` (your login = the author of the pull request);
-- `github` = your login = the file name; `partner_wish` is another valid GitHub login;
+- `github` = your login = the file name; `partner_wish` is another valid GitHub login, or a list of the two other
+  logins of a wished trio (never your own);
 - `role_wish` = 1 to 3 of `platform`, `governance`, `domain`, each at most once;
 - `domain_idea` = one or two ideas, each 200 characters max;
 - only the fields above; no e-mail address, no phone number, no surname.
@@ -80,10 +84,11 @@ address is in the project brief), subject `[Mesh project] Google account`, with 
 
 ## After the deadline
 - **No pull request by Sun 17/01, 23:59?** Thibaut still places you, where a seat is left.
-- **Before Fri 22/01:** `TEAMS.md` lists the pairs (two GitHub logins), their track and their mesh. Your pair chooses
+- **Before Fri 22/01:** `TEAMS.md` lists the pairs (two GitHub logins; three for the trio of an odd class), their
+  track and their mesh. Your pair chooses
   its pair id (`a_<slug>`, `b_<slug>` or `c_<slug>`) on 22/01, in its charter pull request in the mesh registry.
 - A question? First the project brief and the FAQ; a private matter: by e-mail to Thibaut, not in an issue here.
 
 ## Teacher files (not for students)
 `tools/check_preferences.py` (the CI check, `--selftest`), `tools/assign_helper.py` (draft of the teams for the teacher,
-never final), `.github/workflows/preferences.yml` (the CI).
+never final; one trio for an odd class; `--demo --demo-students 31`, `--selftest`), `.github/workflows/preferences.yml` (the CI).

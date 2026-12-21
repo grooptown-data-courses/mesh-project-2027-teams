@@ -1,0 +1,4 @@
+# expect: partner_wish must be the GitHub login of your partner
+github: ada-l
+partner_wish: [grace-h, alan-t, edsger-d]
+role_wish: [domain]

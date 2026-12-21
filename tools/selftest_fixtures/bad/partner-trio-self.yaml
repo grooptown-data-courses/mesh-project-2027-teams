@@ -1,0 +1,4 @@
+# expect: partner_wish cannot be yourself
+github: ada-l
+partner_wish: [grace-h, ada-l]
+role_wish: [domain]
